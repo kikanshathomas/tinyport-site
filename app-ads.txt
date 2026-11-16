@@ -1,0 +1,2 @@
+# PLACEHOLDER: copied from tinyterminal-site. Replace with ubersoft-company games/tiny-port/store/app-ads.txt, exactly.
+google.com, pub-5470085056941013, DIRECT, f08c47fec0942fa0
