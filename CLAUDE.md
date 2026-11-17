@@ -4,12 +4,12 @@
 Static marketing site for Tiny Port at tinyport.app, served by GitHub Pages. Plain static HTML and CSS, built from the tinyterminal-site template. GitHub Pages builds it with Jekyll; `_config.yml` (copied from tinyterminal-site) keeps CLAUDE.md and .claude off the live site, and no file has front matter, so every page is copied as-is.
 Brand: navy `--navy` (#2d4a6d) is the Tiny Port accent (eyebrows, the "Tiny" wordmark, stats, footer headings); teal stays the action colour (buttons, pills, links, focus), per games/idle-airport/brand/BRAND.md.
 
-## Placeholders still open (v1 build, 2026-11-16)
-Marketing could not read kikanshathomas/ubersoft-company when v1 was built, so these are placeholders, marked `class="ph-tag"` or `PLACEHOLDER` in the source (`grep -rn PLACEHOLDER .` lists them):
-- index.html copy (lede, stats, features, three benefits, two FAQ answers, footer save line): from games/tiny-port/store/play-listing.md, v1 facts only.
-- privacy.html body: games/tiny-port/store/privacy-policy.md, word for word.
-- app-ads.txt: games/tiny-port/store/app-ads.txt, exactly (the current line is copied from tinyterminal-site).
-- Icons, favicons, og.png and shot-1..4: generated placeholder art in the brand colours; rebuild from games/tiny-port/brand/icon-512.png and feature.png at the same sizes (shot-* stay 540x960).
+## Where the content comes from (v1, 2026-11-17)
+Copied into the site's own files from ubersoft-company commit 28c08c8c (games/tiny-port/store and games/tiny-port/brand, via this repo's content/company-sync branch). The content/ folder itself is never committed here; `_config.yml` also excludes `content` as a guard.
+- index.html copy: store/play-listing.md, v1 facts only. No prices on the site.
+- privacy.html article: store/privacy-policy.md, word for word. The effective date stays "[the date tinyport.app goes live]" until go-live (the CEO tracks it).
+- app-ads.txt: store/app-ads.txt, byte for byte.
+- Icons, favicons, og.png (1200x630, cover crop of feature.png) and shot-docks/berths/ferry/wings (540x960 crops of the game screen in feature.png): from brand/icon-512.png and brand/feature.png. Replace the shots with real v1 screenshots later, same names and size.
 
 ## Ubersoft working rules (Thomas, CEO, 2026-10-29)
 - Every task is its own small branch and its own PR. No umbrella PRs; smaller tasks over large ones.

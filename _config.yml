@@ -4,6 +4,8 @@
 exclude:
   - CLAUDE.md
   - .claude
+  # content/ holds source files from ubersoft-company; never publish it
+  - content
 # Keep .md files without front matter as plain static files (no rendering).
 require_front_matter: true
 # No theme: otherwise GitHub Pages adds its default theme's assets/css/style.css.
