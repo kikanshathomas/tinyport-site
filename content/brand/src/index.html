@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head>
+<body><canvas id="c" width="512" height="512"></canvas>
+<script src="../../../idle-airport/brand/src/brand.js"></script>
+<script>
+// Tiny Port brand assets: the approved series tile and wordmark (idle-airport/brand/src/brand.js) with game = 'port'.
+const c=document.getElementById('c'),ctx=c.getContext('2d'),NAVY=SERIES.port.accent;
+function bg(size){const g=ctx.createLinearGradient(0,0,0,size);g.addColorStop(0,'#3a5c82');g.addColorStop(1,'#243c59');ctx.fillStyle=g;ctx.fillRect(0,0,size,size);
+ ctx.strokeStyle='rgba(255,255,255,0.07)';ctx.lineWidth=size*0.006;for(let i=1;i<8;i++){ctx.beginPath();ctx.moveTo(size*i/8,0);ctx.lineTo(size*i/8,size);ctx.stroke();}}
+window.ASSETS=['icon-512','icon-background','icon-foreground','feature','wordmark-light'];
+window.draw=(n)=>({
+ 'icon-512'(){c.width=c.height=512;bg(512);drawTile(ctx,256,261,512*0.62,'port');},
+ 'icon-background'(){c.width=c.height=432;bg(432);},
+ 'icon-foreground'(){c.width=c.height=432;ctx.clearRect(0,0,432,432);drawTile(ctx,216,220,432*0.44,'port');},
+ 'wordmark-light'(){c.width=1400;c.height=360;ctx.fillStyle=TT.cream;ctx.fillRect(0,0,1400,360);drawLockup(ctx,250,180,240,{game:'port'});},
+ async feature(){c.width=1024;c.height=500;ctx.fillStyle=TT.cream;ctx.fillRect(0,0,1024,500);
+  drawTile(ctx,120,196,150,'port');
+  drawWordmark(ctx,70,345,74,{game:'port',align:'left'});
+  ctx.font='500 30px Inter';ctx.fillStyle=TT.muted;ctx.fillText('Run a tiny harbour.',70,395);
+  ctx.font='500 23px Inter';ctx.fillText('Ships and ferries, one quay at a time.',70,436);
+  const img=new Image();img.src='../../art/harbour-1.png';await img.decode();
+  withShadow(ctx,24,10,()=>{ctx.fillStyle=TT.white;roundRect(ctx,560,30,430,470,26);ctx.fill();});
+  ctx.save();roundRect(ctx,572,42,406,458,18);ctx.clip();ctx.drawImage(img,0,192,780,880,572,42,406,458);ctx.restore();},
+})[n]();
+</script></body></html>
