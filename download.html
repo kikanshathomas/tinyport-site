@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Get Tiny Port | Coming soon to Google Play</title>
-<meta name="description" content="Tiny Port: Idle Docks is free to play, with ads, and coming soon to Google Play.">
-<meta property="og:title" content="Get Tiny Port">
-<meta property="og:description" content="Tiny Port: Idle Docks is free to play, with ads, and coming soon to Google Play.">
+<title>Tiny Port: Idle Docks | Coming soon</title>
+<meta name="description" content="Tiny Port: Idle Docks is free to play, with ads. Coming soon.">
+<meta property="og:title" content="Tiny Port: Idle Docks">
+<meta property="og:description" content="Tiny Port: Idle Docks is free to play, with ads. Coming soon.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tinyport.app/download.html">
 <meta property="og:site_name" content="Tiny Port">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="Tiny Port: the app icon, the name, the line "Run a tiny harbor." and a phone showing the harbor from above">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tinyport.app/assets/img/og.png">
-<meta name="twitter:title" content="Get Tiny Port">
-<meta name="twitter:description" content="Tiny Port: Idle Docks is free to play, with ads, and coming soon to Google Play.">
+<meta name="twitter:title" content="Tiny Port: Idle Docks">
+<meta name="twitter:description" content="Tiny Port: Idle Docks is free to play, with ads. Coming soon.">
 <link rel="canonical" href="https://tinyport.app/download.html">
 <meta name="theme-color" content="#fffdf9">
 <!-- Inter is self-hosted (assets/fonts, SIL OFL 1.1). The only third-party request is the GoatCounter visit counter, disclosed in privacy.html. -->
@@ -113,6 +113,11 @@
   .dl h1{font-size:clamp(34px,5.5vw,60px); letter-spacing:-0.03em; max-width:16ch; margin:0 auto}
   .dl .sub{font-size:clamp(16px,1.6vw,18px); color:var(--ink); max-width:30em; margin:20px auto 0}
   .dl .pill{margin-top:clamp(28px,4vw,40px); font-size:17px; padding:12px 26px}
+
+  /* "Coming soon" labels: plain text in the place a Play button or link used to be. Not links, so no hover or pointer. */
+  .nav-soon{background:transparent; color:var(--ink) !important; border:1px solid var(--line); padding:8px 17px; cursor:default}
+  .nav-soon:hover{background:transparent}
+  .foot-col .soon{display:block; color:var(--ink-soft); font-size:14px; padding:11px 0; line-height:22px}
 </style>
 </head>
 <body>
@@ -138,14 +143,12 @@
       <source type="image/webp" srcset="/assets/img/app-icon-208.webp 2x, /assets/img/app-icon-512.webp 4x">
       <img class="app-icon" src="/assets/img/app-icon.png" alt="Tiny Port app icon" width="104" height="104" style="display:block;margin:0 auto 20px">
     </picture>
-    <span class="eyebrow">Download</span>
-    <h1>Get Tiny Port.</h1>
-    <p class="sub">Tiny Port: Idle Docks is free to play, with ads, and coming soon to Google Play. Remove Ads is a one-time purchase that turns off the full-screen ads, and your 12 daily boosts no longer need a video. This page will link to the listing as soon as it's live.</p>
+    <span class="eyebrow">On the way</span>
+    <h1>Tiny Port is coming soon.</h1>
+    <p class="sub">Tiny Port: Idle Docks is free to play, with ads, and not out yet. Remove Ads is a one-time purchase that turns off the full-screen ads, and your 12 daily boosts no longer need a video.</p>
 
-    <!-- GAP-PLAY: Until the Play listing is public: no Google Play badge, no QR code and no store link,
-         because the listing URL would 404. A later PR adds the official badge and a QR code
-         (self-hosted qrcode.min.js, as on zbilltracker-site). -->
-    <p class="pill">Coming soon to Google Play</p>
+    <!-- GAP-PLAY: not live yet (Thomas, 2026-11-25: publish with a "Coming soon" label, not a link, no Play logo). At go-live swap the label for the official badge, a QR code (self-hosted qrcode.min.js, as on zbilltracker-site) and the listing link, package id com.tinyport.app; restore the nav button. -->
+    <p class="pill">Coming soon</p>
 
     <div class="trust-strip"><span>Free to play, with ads</span><span>One-time Remove Ads</span><span>No account</span></div>
   </div>
@@ -171,8 +174,8 @@
         <a href="mailto:support@ubersoft.pro">Support</a>
       </div>
       <div class="foot-col">
-        <h4>Get the game</h4>
-        <a href="download.html">Google Play (coming soon)</a>
+        <h4>The game</h4>
+        <span class="soon">Coming soon</span>
       </div>
     </div>
     <p class="foot-legal">

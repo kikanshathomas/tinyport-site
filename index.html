@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tiny Port: Idle Docks | Run a tiny harbor</title>
-<meta name="description" content="Tiny Port: Idle Docks is a calm, top-down idle game: run a tiny harbor, load cargo ships and board ferries at the same busy docks. Free to play, with ads. Coming soon to Google Play.">
+<meta name="description" content="Tiny Port: Idle Docks is a calm, top-down idle game: run a tiny harbor, load cargo ships and board ferries at the same busy docks. Free to play, with ads. Coming soon.">
 <meta property="og:title" content="Tiny Port: Idle Docks">
 <meta property="og:description" content="Run a tiny harbor. Load cargo ships and board ferries at the same busy docks.">
 <meta property="og:type" content="website">
@@ -273,11 +273,16 @@
   /* Screenshot placeholder: dashed and plainly unfinished on purpose, in the same 230x409 slot a real shot will fill. */
   .shot-gap{width:230px; height:409px; border:2px dashed var(--line); border-radius:20px; background:var(--bg-soft); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:20px; text-align:center; font-size:14px; line-height:1.45}
   .shot-gap b{font-size:15px; letter-spacing:.02em}
+
+  /* "Coming soon" labels: plain text in the place a Play button or link used to be. Not links, so no hover or pointer. */
+  .nav-soon{background:transparent; color:var(--ink) !important; border:1px solid var(--line); padding:8px 17px; cursor:default}
+  .nav-soon:hover{background:transparent}
+  .foot-col .soon{display:block; color:var(--ink-soft); font-size:14px; padding:11px 0; line-height:22px}
 </style>
 </head>
 <body>
 
-<div class="announce">Coming soon to Google Play · <b>Free to play, with ads</b> · no account needed</div>
+<div class="announce">Coming soon · <b>Free to play, with ads</b> · no account needed</div>
 
 <nav>
   <div class="nav-in">
@@ -289,7 +294,7 @@
       <a href="#features">Features</a>
       <a href="#benefits">Why it's different</a>
       <a href="#faq">FAQ</a>
-      <a class="nav-btn" href="download.html">Get the game</a>
+      <span class="nav-btn nav-soon">Coming soon</span>
     </div>
   </div>
 </nav>
@@ -304,8 +309,8 @@
     <h1 class="reveal in">Run a <span class="tiny">tiny</span> harbor.</h1>
     <p class="lede reveal in">Load cargo ships and board ferries at the same busy docks.</p>
     <div class="badges reveal in" id="get">
-      <!-- GAP-PLAY: not live yet. No badge, QR code or store link until the Play listing is public (the listing URL would 404). Expected listing: https://play.google.com/store/apps/details?id=com.tinyport.app (package id from the game's play-listing.md; whether it is claimed on Google Play is unconfirmed). -->
-      <a class="pill" href="download.html">Coming soon to Google Play</a>
+      <!-- GAP-PLAY: not live yet (Thomas, 2026-11-25: publish with a "Coming soon" label, not a link, no Play logo). At go-live swap this label for the official badge, a QR code and the listing link, using package id com.tinyport.app from the game's play-listing.md (whether it is claimed on Google Play is unconfirmed). -->
+      <span class="pill">Coming soon</span>
     </div>
     <div class="trust-strip reveal in"><span>No account</span><span>Saved on your phone</span><span>Earns while you're away</span></div>
   </div>
@@ -415,12 +420,12 @@
 
 <section class="download band">
   <div class="wrap">
-    <span class="eyebrow reveal">Download</span>
+    <span class="eyebrow reveal">On the way</span>
     <h2 class="reveal">Run a tiny harbor.</h2>
     <p class="reveal">Free to play, with ads. One-time Remove Ads. No account.</p>
     <div class="badges reveal">
-      <!-- GAP-PLAY: swap for the official Google Play badge once the listing is public. -->
-      <a class="pill" href="download.html">Coming soon to Google Play</a>
+      <!-- GAP-PLAY: swap this label for the official Google Play badge once the listing is public. -->
+      <span class="pill">Coming soon</span>
     </div>
   </div>
 </section>
@@ -445,8 +450,8 @@
         <a href="mailto:support@ubersoft.pro">Support</a>
       </div>
       <div class="foot-col">
-        <h4>Get the game</h4>
-        <a href="download.html">Google Play (coming soon)</a>
+        <h4>The game</h4>
+        <span class="soon">Coming soon</span>
       </div>
     </div>
     <p class="foot-legal">

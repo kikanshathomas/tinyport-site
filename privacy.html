@@ -117,6 +117,11 @@
   .legal li ul{margin:6px 0}
   .legal a{color:var(--teal-deep); text-decoration:underline; text-underline-offset:2px}
   .legal strong{font-weight:700}
+
+  /* "Coming soon" labels: plain text in the place a Play button or link used to be. Not links, so no hover or pointer. */
+  .nav-soon{background:transparent; color:var(--ink) !important; border:1px solid var(--line); padding:8px 17px; cursor:default}
+  .nav-soon:hover{background:transparent}
+  .foot-col .soon{display:block; color:var(--ink-soft); font-size:14px; padding:11px 0; line-height:22px}
 </style>
 </head>
 <body>
@@ -131,7 +136,7 @@
       <a href="/#features">Features</a>
       <a href="/#benefits">Why it's different</a>
       <a href="/#faq">FAQ</a>
-      <a class="nav-btn" href="download.html">Get the game</a>
+      <span class="nav-btn nav-soon">Coming soon</span>
     </div>
   </div>
 </nav>
@@ -226,8 +231,8 @@ Effective date: [the date tinyport.app goes live]</p>
         <a href="mailto:support@ubersoft.pro">Support</a>
       </div>
       <div class="foot-col">
-        <h4>Get the game</h4>
-        <a href="download.html">Google Play (coming soon)</a>
+        <h4>The game</h4>
+        <span class="soon">Coming soon</span>
       </div>
     </div>
     <p class="foot-legal">
