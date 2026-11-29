@@ -183,11 +183,8 @@
   .hero .lede{font-size:clamp(16px,1.6vw,19px); color:var(--ink-soft); max-width:34em; margin:20px auto 0}
   .badges{display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:28px}
 
-  /* phone slot: shot-*.png/webp are 540x960 (9:16), shown at 230x409, so a real
-     phone screenshot can replace each file later without a layout change. */
   .phone{width:230px; flex:0 0 auto}
   .screen.shot img{display:block; width:100%; height:auto; border-radius:20px; border:1px solid var(--line); box-shadow:var(--elev-shot)}
-  /* Clickable screenshots -> lightbox */
   .shot-link{display:block; padding:0; margin:0; border:0; background:none; cursor:zoom-in; width:100%; -webkit-tap-highlight-color:transparent}
   .shot-link img{transition:opacity .2s ease}
   .shot-link:hover img{opacity:.9}
@@ -249,7 +246,6 @@
 
   .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1; transform:none}
-  /* screenshots slide in from the side as each feature enters view */
   .feature .fphone{opacity:0; transform:translateX(64px); transition:opacity .75s cubic-bezier(.2,.7,.2,1) .12s, transform .75s cubic-bezier(.2,.7,.2,1) .12s}
   .feature.flip .fphone{transform:translateX(-64px)}
   .feature.in .fphone{opacity:1; transform:translateX(0)}
@@ -270,9 +266,11 @@
   }
   @media(max-width:520px){ .ben-grid{grid-template-columns:1fr} }
 
-  /* Screenshot placeholder: dashed and plainly unfinished on purpose, in the same 230x409 slot a real shot will fill. */
-  .shot-gap{width:230px; height:409px; border:2px dashed var(--line); border-radius:20px; background:var(--bg-soft); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:20px; text-align:center; font-size:14px; line-height:1.45}
-  .shot-gap b{font-size:15px; letter-spacing:.02em}
+  /* The line under each preview picture, and under the enlarged picture. */
+  .shot-note{margin-top:12px; font-size:13px; line-height:1.45; text-align:center; color:var(--ink-soft)}
+  .lightbox{flex-direction:column}
+  .lightbox img{max-height:calc(100vh - 140px)}
+  .lightbox .shot-note{max-width:min(92vw,420px); color:var(--on-teal); cursor:default}
 
   /* "Coming soon" labels: plain text in the place a Play button or link used to be. Not links, so no hover or pointer. */
   .nav-soon{background:transparent; color:var(--ink) !important; border:1px solid var(--line); padding:8px 17px; cursor:default}
@@ -342,8 +340,7 @@
         <p>Upgrade the ticket hall, the pier café, the gangway, the truck gate, the container yard and the quay crane. Add lanes, desks, gates and cranes where the queue builds up, and watch every station get richer as it levels up. At most three upgrade cards at a time, so the next step is always clear.</p>
       </div>
       <div class="fphone">
-        <!-- GAP-SHOT-1: needs a real screenshot from the running game: a crane swinging a container onto a Hauler, with trucks at the gate and stacks in the yard (listing shot 2). Swap this .shot-gap for the shot-link markup used on tinyterminal-site (picture with WebP, alt text, lazy, 230x409 slot). -->
-        <div class="phone"><div class="screen shot"><div class="shot-gap" role="img" aria-label="Screenshot placeholder: a crane swinging a container onto a Hauler, with trucks at the gate and stacks in the yard (listing shot 2)"><b>Screenshot coming</b><span>a crane swinging a container onto a Hauler, with trucks at the gate and stacks in the yard (listing shot 2)</span></div></div></div>
+        <div class="phone"><div class="screen shot"><button class="shot-link" type="button" data-full="/assets/img/shot-crane.webp" aria-label="Enlarge drawn preview: the quay crane at work"><picture><source srcset="/assets/img/shot-crane.webp" type="image/webp"><img src="/assets/img/shot-crane.png" alt="The quay crane swinging a container onto the Hauler, with trucks at the gate and containers stacked in the yard. Early look: a drawn preview, not a screenshot. The finished game may look different." loading="lazy" width="230" height="409"></picture></button></div><p class="shot-note">Early look: a drawn preview, not a screenshot. The finished game may look different.</p></div>
       </div>
     </div>
     <div class="feature flip reveal">
@@ -353,8 +350,7 @@
         <p>Each berth serves one ship at a time, set for ferries or for cargo. Choose how many berths board passengers and how many load containers. At the second harbor, swing berths switch between ferry and cargo after a short changeover.</p>
       </div>
       <div class="fphone">
-        <!-- GAP-SHOT-2: needs a real screenshot from the running game: Pebble Cove mid-game: a Skiff boarding at the ferry berth and a Hauler loading at the cargo berth (listing shot 1). Swap this .shot-gap for the shot-link markup used on tinyterminal-site (picture with WebP, alt text, lazy, 230x409 slot). -->
-        <div class="phone"><div class="screen shot"><div class="shot-gap" role="img" aria-label="Screenshot placeholder: Pebble Cove mid-game: a Skiff boarding at the ferry berth and a Hauler loading at the cargo berth (listing shot 1)"><b>Screenshot coming</b><span>Pebble Cove mid-game: a Skiff boarding at the ferry berth and a Hauler loading at the cargo berth (listing shot 1)</span></div></div></div>
+        <div class="phone"><div class="screen shot"><button class="shot-link" type="button" data-full="/assets/img/shot-cove.webp" aria-label="Enlarge drawn preview: a ferry berth and a cargo berth"><picture><source srcset="/assets/img/shot-cove.webp" type="image/webp"><img src="/assets/img/shot-cove.png" alt="Pebble Cove: a Skiff boarding at the ferry berth and a Hauler loading at the cargo berth. Early look: a drawn preview, not a screenshot. The finished game may look different." loading="lazy" width="230" height="409"></picture></button></div><p class="shot-note">Early look: a drawn preview, not a screenshot. The finished game may look different.</p></div>
       </div>
     </div>
     <div class="feature reveal">
@@ -364,8 +360,7 @@
         <p>Watch passengers board and containers stack on deck. Collect and level up three vessels: the quick Skiff ferry, the Hauler cargo ship and the 90-seat Packet ferry. Ships are earned with coins, never sold for money.</p>
       </div>
       <div class="fphone">
-        <!-- GAP-SHOT-3: needs a real screenshot from the running game: the fleet screen with the Skiff, Hauler and Packet (listing shot 5). Swap this .shot-gap for the shot-link markup used on tinyterminal-site (picture with WebP, alt text, lazy, 230x409 slot). -->
-        <div class="phone"><div class="screen shot"><div class="shot-gap" role="img" aria-label="Screenshot placeholder: the fleet screen with the Skiff, Hauler and Packet (listing shot 5)"><b>Screenshot coming</b><span>the fleet screen with the Skiff, Hauler and Packet (listing shot 5)</span></div></div></div>
+        <div class="phone"><div class="screen shot"><button class="shot-link" type="button" data-full="/assets/img/shot-fleet.webp" aria-label="Enlarge drawn preview: the three vessels"><picture><source srcset="/assets/img/shot-fleet.webp" type="image/webp"><img src="/assets/img/shot-fleet.png" alt="The Skiff ferry, the Hauler cargo ship and the Packet ferry seen from above, with their seats and containers. Early look: a drawn preview, not a screenshot. The finished game may look different." loading="lazy" width="230" height="409"></picture></button></div><p class="shot-note">Early look: a drawn preview, not a screenshot. The finished game may look different.</p></div>
       </div>
     </div>
     <div class="feature flip reveal">
@@ -375,8 +370,7 @@
         <p>Fill departures to open new wings with their own berths. Open a route to a second harbor, Lantern Bay, with its long stone breakwater and steel cranes. Your first harbor keeps paying a share of its income through the route.</p>
       </div>
       <div class="fphone">
-        <!-- GAP-SHOT-4: needs a real screenshot from the running game: Lantern Bay with a swing berth changing over (listing shot 6). Swap this .shot-gap for the shot-link markup used on tinyterminal-site (picture with WebP, alt text, lazy, 230x409 slot). -->
-        <div class="phone"><div class="screen shot"><div class="shot-gap" role="img" aria-label="Screenshot placeholder: Lantern Bay with a swing berth changing over (listing shot 6)"><b>Screenshot coming</b><span>Lantern Bay with a swing berth changing over (listing shot 6)</span></div></div></div>
+        <div class="phone"><div class="screen shot"><button class="shot-link" type="button" data-full="/assets/img/shot-lantern.webp" aria-label="Enlarge drawn preview: Lantern Bay"><picture><source srcset="/assets/img/shot-lantern.webp" type="image/webp"><img src="/assets/img/shot-lantern.png" alt="Lantern Bay: a stone breakwater with its signal tower, two cranes, and a swing berth changing from ferry to cargo. Early look: a drawn preview, not a screenshot. The finished game may look different." loading="lazy" width="230" height="409"></picture></button></div><p class="shot-note">Early look: a drawn preview, not a screenshot. The finished game may look different.</p></div>
       </div>
     </div>
 
@@ -471,6 +465,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
     <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
     <img id="lightboxImg" src="" alt="">
+    <p class="shot-note">Early look: a drawn preview, not a screenshot. The finished game may look different.</p>
   </div>
   <script>(function(){
     var lb=document.getElementById('lightbox'),img=document.getElementById('lightboxImg'),last=null;
